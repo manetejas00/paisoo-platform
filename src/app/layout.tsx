@@ -19,8 +19,10 @@ const inter = Inter({
   display: "swap",
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://paisoo.in";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://paisoo.in"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "PAISOO — Powered by AVC Dhanam | Your money, with a little more direction.",
     template: "%s | PAISOO",
@@ -39,7 +41,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "PAISOO — Powered by AVC Dhanam",
     description: site.tagline,
-    url: "https://paisoo.in",
+    url: siteUrl,
     siteName: "PAISOO",
     locale: "en_IN",
     type: "website",
