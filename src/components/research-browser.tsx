@@ -9,7 +9,7 @@ import { Search, X, ArrowRight, FileText, CalendarDays, UserRound, GitBranch } f
 
 type Category = "All" | string;
 type Status = "All" | "Published" | "Updated" | "Under review" | "Archived";
-type Access = "All" | "free" | "plus" | "pro" | "elite";
+type Access = "All" | "free" | "invest" | "options" | "private";
 
 export function ResearchBrowser() {
   const [query, setQuery] = useState("");
@@ -74,9 +74,9 @@ export function ResearchBrowser() {
             <select id="research-access" value={access} onChange={(e) => setAccess(e.target.value as Access)} className="input-base">
               <option value="All">All plans</option>
               <option value="free">Free</option>
-              <option value="plus">Plus</option>
-              <option value="pro">Pro</option>
-              <option value="elite">Elite</option>
+              <option value="invest">Invest</option>
+              <option value="options">Options</option>
+              <option value="private">Private Research</option>
             </select>
           </div>
         </div>

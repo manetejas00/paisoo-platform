@@ -11,7 +11,6 @@ import { cn } from "@/lib/utils";
 const links = [
   { href: "/products", label: "Products" },
   { href: "/research", label: "Research" },
-  { href: "/pricing", label: "Pricing" },
   { href: "/calculators", label: "Tools" },
   { href: "/academy", label: "Academy" },
   { href: "/news", label: "Pulse" },
@@ -34,6 +33,7 @@ export function Nav() {
                 <Link
                   key={l.href}
                   href={l.href}
+                  aria-current={active ? "page" : undefined}
                   className={cn(
                     "relative font-display text-[14px] font-medium tracking-[-0.01em] text-[var(--muted)] transition hover:text-[var(--foreground)] focus-ring",
                     active && "text-[var(--foreground)]"
@@ -49,7 +49,7 @@ export function Nav() {
           </nav>
         </div>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           <button
             onClick={toggle}
             className="inline-flex h-10 w-10 items-center justify-center border border-[var(--border)] text-[var(--foreground)] transition hover:border-[var(--foreground)] focus-ring"
@@ -58,20 +58,14 @@ export function Nav() {
             {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
           </button>
           <Link
-            href="/login"
-            className="px-3 py-2 font-display text-[14px] font-medium text-[var(--foreground)] transition hover:text-[var(--muted)] focus-ring"
-          >
-            Log in
-          </Link>
-          <Link
-            href="/signup"
+            href="/pricing"
             className="inline-flex items-center gap-2 bg-ink px-5 py-2.5 font-display text-[14px] font-semibold text-offwhite transition hover:bg-lime hover:text-ink focus-ring dark:bg-lime dark:text-ink dark:hover:bg-offwhite"
           >
-            Get started <ArrowUpRight size={15} aria-hidden="true" />
+            View plans <ArrowUpRight size={15} aria-hidden="true" />
           </Link>
         </div>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <button
             onClick={toggle}
             className="inline-flex h-10 w-10 items-center justify-center border border-[var(--border)] text-[var(--foreground)] focus-ring"
@@ -92,12 +86,13 @@ export function Nav() {
       </div>
 
       {open && (
-        <div id="mobile-nav" className="border-t border-[var(--border)] bg-[var(--background)] md:hidden">
+        <div id="mobile-nav" className="max-h-[80dvh] overflow-auto border-t border-[var(--border)] bg-[var(--background)] lg:hidden">
           <nav className="container-shell flex flex-col py-4" aria-label="Mobile">
             {links.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
+                aria-current={pathname === l.href ? "page" : undefined}
                 onClick={() => setOpen(false)}
                 className="border-b border-[var(--border)] py-3 font-display text-base text-[var(--foreground)]"
               >
@@ -106,18 +101,11 @@ export function Nav() {
             ))}
             <div className="mt-4 flex gap-3">
               <Link
-                href="/login"
-                onClick={() => setOpen(false)}
-                className="flex-1 border border-[var(--border)] px-4 py-3 text-center font-display text-sm font-semibold"
-              >
-                Log in
-              </Link>
-              <Link
-                href="/signup"
+                href="/pricing"
                 onClick={() => setOpen(false)}
                 className="flex-1 bg-lime px-4 py-3 text-center font-display text-sm font-semibold text-ink"
               >
-                Get started
+                View plans
               </Link>
             </div>
           </nav>

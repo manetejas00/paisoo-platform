@@ -3,7 +3,7 @@ const base = process.env.NEXT_PUBLIC_SITE_URL || "https://paisoo.in";
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      { userAgent: "*", allow: "/", disallow: ["/api/", "/admin", "/dashboard", "/account"] },
+      { userAgent: "*", allow: "/", disallow: ["/api/", "/admin", "/account"] },
     ],
     sitemap: `${base}/sitemap.xml`,
   };

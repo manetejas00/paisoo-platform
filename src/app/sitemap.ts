@@ -8,7 +8,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const staticPages = [
     "", "/products", "/research", "/pricing", "/calculators", "/academy", "/news", "/about", "/support",
-    "/login", "/signup", "/dashboard", "/account", "/admin",
     "/legal/disclosures", "/legal/privacy", "/legal/terms", "/legal/refund", "/legal/grievance",
   ];
   return [

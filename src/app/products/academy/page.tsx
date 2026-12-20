@@ -22,20 +22,18 @@ export default function Page() {
         features: [
           { title: "Structured learning paths", desc: "Go from basics to advanced in a clear order, not random videos." },
           { title: "India-market context", desc: "Examples and concepts grounded in how Indian markets actually work." },
-          { title: "Progress tracking", desc: "See what you've completed and pick up where you left off." },
           { title: "Bite-sized lessons", desc: "Short, focused lessons you can finish — not 3-hour marathons." },
         ],
         workflow: [
           { step: "01 / Pick a track", title: "Start where you are", desc: "Beginner, intermediate, or advanced — choose your level." },
           { step: "02 / Learn by doing", title: "Apply the concept", desc: "Each lesson connects to a real tool or decision." },
-          { step: "03 / Build confidence", title: "Track progress", desc: "Finish modules and build a real foundation." },
+          { step: "03 / Build confidence", title: "Review key concepts", desc: "Finish modules and build a real foundation." },
         ],
         previewTitle: "Academy (demo)",
         previewRows: [
           { label: "Learning tracks", value: "5 modules" },
           { label: "Levels", value: "Beginner → Advanced" },
           { label: "Format", value: "Structured lessons" },
-          { label: "Progress", value: "Tracked in account" },
         ],
         cta: "Start learning",
       }}

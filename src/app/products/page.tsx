@@ -19,10 +19,10 @@ const icons: Record<string, React.ReactNode> = {
 };
 
 const details: Record<string, { for: string; includes: string[] }> = {
-  trade: { for: "Active traders & market watchers", includes: ["Market context dashboards", "Screeners & filters (demo)", "Trade journal workflow", "Risk-first checklists"] },
-  invest: { for: "Long-term investors", includes: ["Research-led frameworks", "Watchlists & tracking", "Portfolio overview (demo)", "Model templates (educational)"] },
+  trade: { for: "Active traders & market watchers", includes: ["Market context", "Screeners & filters (demo)", "Trade journal workflow", "Risk-first checklists"] },
+  invest: { for: "Long-term investors", includes: ["Research-led frameworks", "Company reports", "Sector analysis", "Model templates (educational)"] },
   options: { for: "Options learners & traders", includes: ["Payoff visual intuition", "Strategy education", "Risk-defined mindset", "Greeks explained plainly"] },
-  academy: { for: "Beginners to advanced learners", includes: ["Structured modules", "Progress tracking", "Practical examples", "India-market context"] },
+  academy: { for: "Beginners to advanced learners", includes: ["Structured modules", "Learning paths", "Practical examples", "India-market context"] },
   pulse: { for: "Anyone who wants signal", includes: ["Curated market notes", "Plain-language explainers", "Research updates", "Newsletter delivery"] },
   tools: { for: "Planners & decision-makers", includes: ["SIP / Lumpsum / CAGR", "EMI & SWP calculators", "Goal planning", "Honest assumptions"] },
 };

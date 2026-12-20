@@ -1,30 +1,23 @@
 "use client";
 
-import { useAuth } from "./auth-context";
+
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Tag, DisclaimerBanner } from "./ui";
 import { Check, GitBranch, CalendarDays, UserRound, ShieldCheck, AlertTriangle, Lock, ArrowRight } from "lucide-react";
 import type { researchReports } from "@/data/demo";
 
 type Report = (typeof researchReports)[number];
-const order = { free: 0, plus: 1, pro: 2, elite: 3 } as const;
-
 export function ResearchBody({ report }: { report: Report }) {
-  const { user, loading } = useAuth();
-  const [notified, setNotified] = useState(false);
-  const hasAccess = !loading && user ? order[user.plan] >= order[report.access] : report.access === "free";
 
-  useEffect(() => {
-    if (!loading && !hasAccess && report.access !== "free") {
-      // keep the page visible with a gated state; no forced redirect
-    }
-  }, [hasAccess, loading, report.access]);
+  const [notified, setNotified] = useState(false);
+  const hasAccess = report.access === "free";
 
   return (
     <div className="section-pad">
       <div className="container-shell grid gap-12 lg:grid-cols-[1fr_320px]">
         <article>
+          <header className="grid-intro py-6">
           <div className="flex flex-wrap items-center gap-2">
             <Tag tone="lime">{report.category}</Tag>
             <Tag>{report.status}</Tag>
@@ -40,6 +33,7 @@ export function ResearchBody({ report }: { report: Report }) {
             <span>{report.readTime}</span>
           </div>
 
+          </header>
           <div className="mt-8">
             <DisclaimerBanner />
           </div>
@@ -49,14 +43,11 @@ export function ResearchBody({ report }: { report: Report }) {
               <div className="flex h-12 w-12 items-center justify-center border border-[var(--border)] text-[var(--foreground)]"><Lock size={20} /></div>
               <h2 className="mt-6 font-display text-2xl font-semibold tracking-[-0.02em]">This report needs {report.access} access</h2>
               <p className="mt-3 max-w-lg text-sm leading-7 text-[var(--muted)]">
-                You can see the structure and disclosures below. Upgrade or sign in with an eligible account to read the full demonstration report. No payment is required in this demo environment.
+                This proposed plan is in preview. Full access is unavailable at this time.
               </p>
               <div className="mt-7 flex flex-wrap gap-4">
-                <Link href={`/pricing?plan=${report.access}`} className="inline-flex items-center gap-2 bg-ink px-5 py-3 font-display text-sm font-semibold text-offwhite transition hover:bg-lime hover:text-ink focus-ring dark:bg-lime dark:text-ink">
+                <Link href="/pricing" className="inline-flex items-center gap-2 bg-ink px-5 py-3 font-display text-sm font-semibold text-offwhite transition hover:bg-lime hover:text-ink focus-ring dark:bg-lime dark:text-ink">
                   View plans <ArrowRight size={15} />
-                </Link>
-                <Link href="/login" className="inline-flex items-center gap-2 border border-[var(--border)] px-5 py-3 font-display text-sm font-semibold text-[var(--foreground)] hover:border-[var(--foreground)] focus-ring">
-                  Sign in
                 </Link>
               </div>
             </div>

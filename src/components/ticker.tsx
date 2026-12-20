@@ -9,6 +9,7 @@ export function MarketTicker() {
       aria-label="Market ticker with demonstration values"
     >
       <div className="flex items-center">
+        <span className="bg-lime px-3 py-3 text-xs font-bold text-ink sm:hidden">DEMO</span>
         <div className="hidden shrink-0 items-center gap-2 border-r border-[var(--border)] px-5 py-2.5 font-display text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--muted)] sm:flex">
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-60"></span>

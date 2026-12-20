@@ -11,11 +11,11 @@ export async function POST(req: Request) {
   }
   const { planId, cycle = "monthly", email = "" } = body;
   const plan = plans.find((item) => item.id === planId);
-  if (!plan || plan.id === "free" || !["monthly", "yearly"].includes(cycle) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (!plan || plan.cycle !== cycle || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return NextResponse.json({ error: "Invalid order request." }, { status: 400 });
   }
   // Never trust a price supplied by the browser. Derive the amount from server configuration.
-  const amount = cycle === "yearly" ? plan.priceYearly : plan.priceMonthly;
+  const amount = plan.price;
   if (!Number.isFinite(amount) || amount <= 0) {
     return NextResponse.json({ error: "This plan is not available for checkout." }, { status: 400 });
   }

@@ -13,14 +13,14 @@ export function Reveal({
   y?: number;
 }) {
   const reduce = useReducedMotion();
-  if (reduce) return <div className={className}>{children}</div>;
   return (
     <motion.div
       className={className}
+      data-reveal=""
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay }}
+      transition={{ duration: reduce ? 0 : 0.6, ease: [0.22, 1, 0.36, 1], delay: reduce ? 0 : delay }}
     >
       {children}
     </motion.div>
@@ -37,7 +37,6 @@ export function Stagger({
   delay?: number;
 }) {
   const reduce = useReducedMotion();
-  if (reduce) return <div className={className}>{children}</div>;
   return (
     <motion.div
       className={className}
@@ -46,7 +45,7 @@ export function Stagger({
       viewport={{ once: true, margin: "-60px" }}
       variants={{
         hidden: {},
-        show: { transition: { staggerChildren: 0.08, delayChildren: delay } },
+        show: { transition: { staggerChildren: reduce ? 0 : 0.08, delayChildren: reduce ? 0 : delay } },
       }}
     >
       {children}
@@ -70,6 +69,7 @@ export function StaggerItem({
         hidden: { opacity: 0, y: 16 },
         show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } },
       }}
+      data-reveal=""
     >
       {children}
     </motion.div>

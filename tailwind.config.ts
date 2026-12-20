@@ -10,9 +10,9 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#111827",
-        lime: "#D8F36A",
-        offwhite: "#F8F9F5",
+        ink: "#101B24",
+        lime: "#39FF14",
+        offwhite: "#F5F8F3",
         slate: {
           850: "#1a2233",
         },

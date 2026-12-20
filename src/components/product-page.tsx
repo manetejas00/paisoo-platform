@@ -18,6 +18,7 @@ export type ProductPageData = {
 };
 
 export function ProductPage({ p }: { p: ProductPageData }) {
+  const destination = ({ academy: "/academy", tools: "/calculators", trade: "/news", pulse: "/news", invest: "/research" } as Record<string, string>)[p.slug] ?? "/research";
   return (
     <div>
       <section className="border-b border-[var(--border)] bg-architect">
@@ -32,7 +33,7 @@ export function ProductPage({ p }: { p: ProductPageData }) {
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-[var(--muted)]">{p.sub}</p>
             <div className="mt-10 flex flex-wrap gap-4">
-              <ButtonLink href={`/signup?product=${p.slug}`} variant="primary">{p.cta}</ButtonLink>
+              <ButtonLink href={destination} variant="primary">{p.cta}</ButtonLink>
               <ButtonLink href="/pricing" variant="secondary">See pricing</ButtonLink>
             </div>
           </div>
@@ -113,14 +114,14 @@ export function ProductPage({ p }: { p: ProductPageData }) {
               Make {p.name.replace("Paisoo ", "")} part of your money system.
             </h2>
             <p className="mt-4 max-w-xl text-sm leading-7 text-[var(--muted)]">
-              Start free, explore the workflow, and upgrade when you need deeper access.
+              Explore the tools and preview our research plans.
             </p>
             <div className="mt-8">
               <DisclaimerBanner compact />
             </div>
           </div>
           <div className="flex gap-4">
-            <ButtonLink href={`/signup?product=${p.slug}`} variant="primary">{p.cta}</ButtonLink>
+            <ButtonLink href={destination} variant="primary">{p.cta}</ButtonLink>
           </div>
         </div>
       </section>

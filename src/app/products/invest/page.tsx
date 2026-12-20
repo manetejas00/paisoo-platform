@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ProductPage } from "@/components/product-page";
 
-export const metadata: Metadata = { title: "Paisoo Invest", description: "Research-led investing frameworks, watchlists, and portfolio tracking that keeps you honest." };
+export const metadata: Metadata = { title: "Paisoo Invest", description: "Long-term investing frameworks grounded in company research and risk analysis." };
 
 export default function Page() {
   return (
@@ -16,12 +16,10 @@ export default function Page() {
         forWho: [
           "Long-term investors building wealth steadily",
           "People who want research before they buy",
-          "Investors who need a clean portfolio view",
+          "Investors comparing companies and sectors",
           "Anyone who wants to track a thesis over time",
         ],
         features: [
-          { title: "Research-led watchlists", desc: "Build watchlists around ideas and sectors, not social-media hype." },
-          { title: "Portfolio tracking", desc: "See holdings, allocation, and notes in one place. (Demo portfolio tracker.)" },
           { title: "Thesis notes", desc: "Write down why you own something — and what would change your mind." },
           { title: "Model templates", desc: "Educational allocation templates to help you think in structure. Not advice." },
         ],
@@ -32,8 +30,6 @@ export default function Page() {
         ],
         previewTitle: "Invest workspace (demo)",
         previewRows: [
-          { label: "Watchlist symbols", value: "5 tracked", note: "Demo watchlist" },
-          { label: "Portfolio view", value: "Holdings + notes" },
           { label: "Research access", value: "Plan-based" },
           { label: "Data status", value: "Demo mode" },
         ],

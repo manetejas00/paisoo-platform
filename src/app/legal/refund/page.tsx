@@ -12,7 +12,7 @@ export default function Page() {
 <h2>Intended refund approach</h2>
 <p>If a technical error causes a duplicate charge, or a paid plan is purchased but access is not provisioned, users may request a refund by contacting support with the payment or order ID. Requests will be reviewed against applicable law and payment-gateway rules.</p>
 <h2>Subscription cancellations</h2>
-<p>Users may cancel a subscription from the dashboard. In production, cancellation stops future renewal; access typically continues until the end of the paid period unless applicable law requires otherwise.</p>
+<p>Subscription plans are previews. Contact support with cancellation enquiries. In production, cancellation stops future renewal; access typically continues until the end of the paid period unless applicable law requires otherwise.</p>
 <h2>Coupons and complimentary access</h2>
 <p>Promotional discounts and complimentary access for eligible AVC Dhanam clients are subject to verification and admin configuration. They are not cash equivalents and are non-transferable.</p>
 <h2>How to request a review</h2>

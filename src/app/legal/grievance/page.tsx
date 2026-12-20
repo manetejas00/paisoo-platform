@@ -12,7 +12,7 @@ export default function Page() {
 <h2>What to expect</h2>
 <p>In a production deployment, Paisoo intends to acknowledge grievances, assign an owner, review the matter, and provide a written response within a defined timeline. The demo environment has no grievance officer assigned and does not provide a binding resolution.</p>
 <h2>Scope</h2>
-<p>This process covers complaints about Paisoo&apos;s website experience, account access, billing records, content clarity, and service conduct. It does not resolve disputes between you and a third-party broker, exchange, or issuer.</p>
+<p>This process covers complaints about Paisoo&apos;s website experience, billing records, content clarity, and service conduct. It does not resolve disputes between you and a third-party broker, exchange, or issuer.</p>
 <h2>Regulatory status</h2>
 <p>No SEBI registration number is claimed. Paisoo is not presenting itself as a registered market intermediary in this demonstration. If you have a complaint about a regulated entity, contact that entity directly and use its official grievance mechanism.</p>
 <h2>Escalation</h2>

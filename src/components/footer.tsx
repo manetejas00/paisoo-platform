@@ -27,17 +27,6 @@ const cols = [
     ],
   },
   {
-    title: "Account",
-    links: [
-      { label: "Log in", href: "/login" },
-      { label: "Create account", href: "/signup" },
-      { label: "Dashboard", href: "/dashboard" },
-      { label: "Watchlist", href: "/dashboard/watchlist" },
-      { label: "Portfolio", href: "/dashboard/portfolio" },
-      { label: "Settings", href: "/account" },
-    ],
-  },
-  {
     title: "Legal",
     links: [
       { label: "Disclosures & risk", href: "/legal/disclosures" },
@@ -63,13 +52,13 @@ export function Footer() {
               Modern financial research and education for India. Built for people who want clarity before
               they commit capital.
             </p>
-            <div className="mt-8 flex items-center gap-4">
+            <div className="mt-8 flex flex-wrap items-center gap-4">
               {[
                 { label: "X", href: site.socials.x },
                 { label: "Instagram", href: site.socials.instagram },
                 { label: "LinkedIn", href: site.socials.linkedin },
                 { label: "YouTube", href: site.socials.youtube },
-              ].map((s) => (
+              ].filter(s => s.href !== "#").map((s) => (
                 <a
                   key={s.label}
                   href={s.href}
@@ -83,7 +72,7 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
             {cols.map((col) => (
               <div key={col.title}>
                 <p className="font-display text-[11px] font-semibold uppercase tracking-[0.2em] text-offwhite/45">

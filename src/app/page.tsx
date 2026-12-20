@@ -1,4 +1,6 @@
+import { PlanPreview } from "@/components/plan-preview";
 import Link from "next/link";
+import Image from "next/image";
 import { MarketTicker } from "@/components/ticker";
 import { Reveal, Stagger, StaggerItem } from "@/components/reveal";
 import { ButtonLink, SectionHeading, Tag, DisclaimerBanner } from "@/components/ui";
@@ -51,9 +53,8 @@ export default function Home() {
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-[var(--border)] bg-architect">
-      <div className="absolute right-[-10%] top-[-10%] h-[520px] w-[520px] rounded-full bg-lime/20 blur-3xl" aria-hidden="true" />
-      <div className="container-shell grid min-h-[78vh] items-end gap-12 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:py-24">
+    <section className="lead relative overflow-hidden border-b border-[var(--border)] bg-architect">
+      <div className="container-shell grid items-center gap-12 py-12 lg:grid-cols-[1.15fr_0.85fr] lg:py-24">
         <div className="relative z-10">
           <Reveal>
             <p className="eyebrow">
@@ -65,7 +66,7 @@ function Hero() {
           <Reveal delay={0.05}>
             <h1 className="mt-6 max-w-4xl font-display text-[clamp(2.6rem,7vw,5.6rem)] font-semibold leading-[0.94] tracking-[-0.045em] text-[var(--foreground)]">
               Money moves.
-              <span className="block text-[var(--muted)]">Move smarter.</span>
+              <span className="mt-3 block"><span className="marker">Move smarter.</span></span>
             </h1>
           </Reveal>
           <Reveal delay={0.12}>
@@ -76,8 +77,8 @@ function Hero() {
           </Reveal>
           <Reveal delay={0.18}>
             <div className="mt-10 flex flex-wrap items-center gap-4">
-              <ButtonLink href="/signup" variant="primary">
-                Start for free
+              <ButtonLink href="/products" variant="primary">
+                Explore products
               </ButtonLink>
               <ButtonLink href="/research" variant="secondary">
                 Explore research
@@ -100,7 +101,10 @@ function Hero() {
         </div>
 
         <Reveal delay={0.15} className="relative">
-          <div className="relative border border-[var(--border)] bg-[var(--card)] p-6 shadow-soft sm:p-8">
+          <Image src="/assets/images/homepage/market-clarity.svg" width={840} height={510} preload unoptimized className="mx-auto w-full max-w-2xl" alt="Scattered financial reports organised into Invest, Options, Pulse and Tools folders." />
+          <details className="mt-4">
+            <summary className="focus-ring mx-auto w-fit cursor-pointer text-sm font-semibold text-[var(--accent)]">What’s included in Paisoo</summary>
+          <div className="desk relative rounded-3xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-soft sm:p-8">
             <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] pb-5">
               <div>
                 <p className="font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
@@ -112,7 +116,7 @@ function Hero() {
               </div>
               <span className="inline-flex items-center gap-2 bg-lime/15 px-3 py-1.5 font-display text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--foreground)]">
                 <span className="h-1.5 w-1.5 rounded-full bg-lime" />
-                Live platform
+                Demo
               </span>
             </div>
             <div className="mt-6 space-y-0 divide-y divide-[var(--border)]">
@@ -137,8 +141,8 @@ function Hero() {
                 real workflows, transparent methodology, and clearly labelled demonstration data.
               </p>
             </div>
-            <div className="absolute -bottom-3 -right-3 -z-10 h-full w-full border border-lime/40" aria-hidden="true" />
           </div>
+          </details>
         </Reveal>
       </div>
       <div className="border-t border-[var(--border)]">
@@ -252,7 +256,7 @@ function MarketOverview() {
             ))}
           </div>
           <div className="mt-8">
-            <ButtonLink href="/dashboard" variant="ghost">Open dashboard</ButtonLink>
+            <ButtonLink href="/research" variant="ghost">Browse research</ButtonLink>
           </div>
         </Reveal>
         <Reveal delay={0.1} className="border border-[var(--border)] bg-[var(--background)] p-5 sm:p-7">
@@ -419,65 +423,7 @@ function CalculatorsPreview() {
 }
 
 function PricingPreview() {
-  return (
-    <section className="section-pad border-b border-[var(--border)] bg-[var(--card)]" id="pricing">
-      <div className="container-shell">
-        <Reveal>
-          <SectionHeading
-            eyebrow="Pricing"
-            title="Start free. Go deeper when you're ready."
-            description="Simple plans for learners, investors, and serious market participants. No confusing tiers, no hidden math."
-            action={<ButtonLink href="/pricing" variant="ghost">Full pricing</ButtonLink>}
-          />
-        </Reveal>
-        <Stagger className="mt-14 grid gap-6 lg:grid-cols-4">
-          {plans.map((p) => (
-            <StaggerItem key={p.id}>
-              <div className={`relative flex h-full flex-col border p-6 ${p.featured ? "border-lime bg-ink text-offwhite shadow-glow" : "border-[var(--border)] bg-[var(--background)]"}`}>
-                {p.featured && (
-                  <span className="absolute -top-3 left-6 bg-lime px-3 py-1 font-display text-[10px] font-bold uppercase tracking-[0.16em] text-ink">
-                    Most popular
-                  </span>
-                )}
-                <p className={`font-display text-[11px] font-semibold uppercase tracking-[0.18em] ${p.featured ? "text-offwhite/60" : "text-[var(--muted)]"}`}>{p.name}</p>
-                <div className="mt-5 flex items-baseline gap-1">
-                  <span className={`font-display text-4xl font-semibold tracking-[-0.03em] ${p.featured ? "text-offwhite" : "text-[var(--foreground)]"}`}>
-                    {p.priceMonthly === 0 ? "₹0" : `₹${p.priceMonthly.toLocaleString("en-IN")}`}
-                  </span>
-                  <span className={`text-sm ${p.featured ? "text-offwhite/55" : "text-[var(--muted)]"}`}>/month</span>
-                </div>
-                <p className={`mt-4 text-sm leading-7 ${p.featured ? "text-offwhite/70" : "text-[var(--muted)]"}`}>{p.description}</p>
-                <ul className="mt-6 flex-1 space-y-3">
-                  {p.features.slice(0, 5).map((f) => (
-                    <li key={f} className="flex items-start gap-3 text-sm">
-                      <Check size={15} className={`mt-0.5 shrink-0 ${p.featured ? "text-lime" : "text-[var(--foreground)]"}`} />
-                      <span className={p.featured ? "text-offwhite/80" : "text-[var(--muted)]"}>{f}</span>
-                    </li>
-                  ))}
-                  {p.features.length > 5 && (
-                    <li className={`text-xs ${p.featured ? "text-offwhite/50" : "text-[var(--muted)]"}`}>+ {p.features.length - 5} more</li>
-                  )}
-                </ul>
-                <Link
-                  href={`/signup?plan=${p.id}`}
-                  className={`mt-8 inline-flex items-center justify-center gap-2 px-5 py-3 font-display text-sm font-semibold transition focus-ring ${
-                    p.featured
-                      ? "bg-lime text-ink hover:bg-offwhite"
-                      : "border border-[var(--border)] text-[var(--foreground)] hover:bg-ink hover:text-offwhite dark:hover:bg-lime dark:hover:text-ink"
-                  }`}
-                >
-                  {p.cta} <ArrowUpRight size={15} />
-                </Link>
-              </div>
-            </StaggerItem>
-          ))}
-        </Stagger>
-        <p className="mt-6 text-[12px] leading-6 text-[var(--muted)]">
-          Prices shown in INR. GST may apply as applicable. Subscriptions are for research/education access — not for advisory services. Eligible AVC Dhanam clients may receive complimentary access subject to admin verification.
-        </p>
-      </div>
-    </section>
-  );
+  return <PlanPreview />;
 }
 
 function About() {
@@ -505,7 +451,7 @@ function About() {
           <div className="grid grid-cols-2 gap-px border border-[var(--border)] bg-[var(--border)]">
             {[
               { value: "6", label: "Products in the ecosystem" },
-              { value: "4", label: "Subscription tiers" },
+              { value: String(plans.length), label: "Research plans" },
               { value: "100%", label: "Demo data clearly labelled" },
               { value: "0", label: "Fake claims or testimonials" },
             ].map((s) => (
@@ -544,7 +490,7 @@ function Faq() {
     },
     {
       q: "Can I use Paisoo for free?",
-      a: "Yes. The Free plan gives you access to market overviews, public research summaries, basic calculators, and starter Academy lessons. Paid plans unlock the full research archive, advanced tools, and more.",
+      a: "Yes. Explore public research, calculators and Academy lessons for free.",
     },
     {
       q: "How does Paisoo handle risk and compliance?",

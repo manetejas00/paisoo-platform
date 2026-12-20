@@ -13,94 +13,22 @@ export const site = {
   // Placeholder only. Replace with verified official handles before production.
   socials: {
     x: "#",
-    instagram: "#",
+    instagram: "https://www.instagram.com/paisooresearch/",
     linkedin: "#",
     youtube: "#",
   },
 };
 
-export type PlanId = "free" | "plus" | "pro" | "elite";
+export const plans = [
+  { id: "invest", name: "Invest", price: 999, cycle: "monthly", description: "Long-term equity research",
+    features: ["Company reports", "Earnings & exit updates", "Selected IPO research"] },
+  { id: "options", name: "Options", price: 2999, cycle: "monthly", description: "For experienced traders",
+    features: ["Defined trade setups", "Stop-loss & exit alerts"] },
+  { id: "private", name: "Private Research", price: 100000, cycle: "yearly", description: "Premium long-term research",
+    features: ["Company & sector deep dives", "Scheduled analyst access"] },
+] as const;
 
-export const plans: {
-  id: PlanId;
-  name: string;
-  priceMonthly: number;
-  priceYearly: number;
-  description: string;
-  featured?: boolean;
-  cta: string;
-  features: string[];
-  note?: string;
-}[] = [
-  {
-    id: "free",
-    name: "Free",
-    priceMonthly: 0,
-    priceYearly: 0,
-    description: "For getting oriented. Market context, learning basics, and a feel for the Paisoo workflow.",
-    cta: "Start free",
-    features: [
-      "Market overview & delayed demo charts",
-      "Limited public research summaries",
-      "3 watchlist symbols (demo)",
-      "Basic calculators",
-      "Paisoo Academy starter lessons",
-      "Newsletter & market notes",
-    ],
-  },
-  {
-    id: "plus",
-    name: "Plus",
-    priceMonthly: 499,
-    priceYearly: 4990,
-    description: "For learners and early investors who want structured research and practical tools.",
-    cta: "Choose Plus",
-    features: [
-      "Everything in Free",
-      "Full research archive access",
-      "Unlimited watchlists (demo)",
-      "Portfolio tracker (demo)",
-      "Research alerts & notifications",
-      "All financial calculators",
-      "Academy modules & progress tracking",
-    ],
-  },
-  {
-    id: "pro",
-    name: "Pro",
-    priceMonthly: 1499,
-    priceYearly: 14990,
-    description: "For active market participants who need deeper screens, options context, and faster workflows.",
-    featured: true,
-    cta: "Choose Pro",
-    features: [
-      "Everything in Plus",
-      "Paisoo Options education & screeners",
-      "Advanced screeners & filters (demo)",
-      "Model portfolio templates (educational)",
-      "Priority research notifications",
-      "Exportable notes & reports",
-      "Priority support",
-    ],
-  },
-  {
-    id: "elite",
-    name: "Elite",
-    priceMonthly: 3999,
-    priceYearly: 39990,
-    description: "For serious investors who want the full research desk experience and guided onboarding.",
-    cta: "Choose Elite",
-    features: [
-      "Everything in Pro",
-      "Full platform access",
-      "Early access to new tools",
-      "1:1 onboarding session (scheduled)",
-      "Dedicated support channel",
-      "Eligible AVC Dhanam client benefits*",
-    ],
-    note: "*Complimentary access for eligible AVC Dhanam clients is configurable by admin and subject to verification.",
-  },
-];
+export type PlanId = typeof plans[number]["id"];
 
 export const products = [
   {
@@ -114,7 +42,7 @@ export const products = [
     slug: "invest",
     name: "Paisoo Invest",
     eyebrow: "For long-term builders",
-    short: "Research-led investing frameworks, watchlists, and portfolio tracking that keeps you honest.",
+    short: "Long-term investing frameworks grounded in company research and risk analysis.",
     color: "#B8D9FF",
   },
   {

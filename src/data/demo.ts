@@ -55,7 +55,7 @@ export const researchReports = [
     updated: "2026-04-10",
     analyst: "R. Iyer (Research Analyst — name placeholder)",
     readTime: "11 min read",
-    access: "plus" as const,
+    access: "invest" as const,
     summary:
       "An educational playbook on reading rate sensitivity across sectors. Includes a checklist and risk flags.",
     tags: ["Rates", "Strategy", "Checklist"],
@@ -81,7 +81,7 @@ export const researchReports = [
     updated: "2026-04-05",
     analyst: "S. Kulkarni (Research Analyst — name placeholder)",
     readTime: "6 min read",
-    access: "pro" as const,
+    access: "options" as const,
     summary:
       "How to read payoff diagrams, define max loss, and avoid undefined-risk mistakes. Purely educational.",
     tags: ["Options", "Risk", "Primer"],
@@ -205,14 +205,6 @@ export const academyModules = [
     description: "Payoffs, Greeks intuition, and building strategies where you know the max loss.",
     progress: 0,
   },
-];
-
-export const watchlistDemo = [
-  { symbol: "RELIANCE", name: "Reliance Industries", price: 2942.5, change: 1.24, note: "Demo price" },
-  { symbol: "HDFCBANK", name: "HDFC Bank", price: 1528.1, change: -0.42, note: "Demo price" },
-  { symbol: "TCS", name: "Tata Consultancy Services", price: 4120.0, change: 0.88, note: "Demo price" },
-  { symbol: "INFY", name: "Infosys", price: 1512.75, change: 1.56, note: "Demo price" },
-  { symbol: "ITC", name: "ITC", price: 428.3, change: -0.15, note: "Demo price" },
 ];
 
 export const marketIndices = [

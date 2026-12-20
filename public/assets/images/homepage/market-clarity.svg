@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 510" width="840" height="510">
+ <title>From market noise to clear research</title>
+ <defs>
+  <g id="folder" stroke="#20261e" stroke-width="3.7" stroke-linejoin="round">
+   <path fill="currentColor" d="M2 56 1 7Q1 1 7 1L40 0Q46 0 47 6L50 13 84 14Q90 14 90 19L89 62 6 63Q2 63 2 56Z"/>
+   <path fill="currentColor" d="M3 61 13 21Q14 16 19 16L86 15Q92 15 92 21L91 59Q91 64 86 64L8 63Z"/>
+  </g>
+ </defs>
+ <path fill="#eff8d9" d="M57 282C55 131 235 196 368 112S663 1 750 75C835 148 732 211 793 304S741 486 547 466L231 441Q36 426 57 282"/>
+ <g stroke="#212420" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" fill="#fffef5">
+  <path fill="#292b28" d="M63 192 263 121 321 299 118 371Z"/>
+  <path fill="#c9caba" stroke="none" d="M147 256 346 236 352 313 172 332Z"/>
+  <g transform="translate(280 72) rotate(34)">
+   <path d="M0 0H98V123H0Z"/>
+   <path stroke="#b4b9aa" stroke-width="8" fill="none" d="M14 53 31 29 54 49 79 24"/>
+  </g>
+  <g transform="translate(161 102) rotate(-5)">
+   <path d="M0 0 113 1 112 154 1 155Z"/>
+   <path d="M20 27H91M20 44H86M20 60H92M20 77H63"/>
+  </g>
+  <g transform="translate(55 137) rotate(21)">
+   <path d="M0 0H132V90H0Z"/>
+   <circle cx="43" cy="45" r="28" fill="#c7f480" stroke="none"/>
+   <path fill="#252924" stroke="none" d="M46 12V42H76A30 30 0 0 0 46 12M86 34H117V38H86ZM86 48H108V52H86Z"/>
+  </g>
+  <path fill="#282b28" d="M293 156 353 182 333 226 273 201ZM168 311 284 265 342 359 294 401Z"/>
+  <g transform="translate(207 219) rotate(31)">
+   <path d="M0 0 134 1 133 173 0 172Z"/>
+   <path d="M21 31H109M21 49H95M21 67H108"/>
+   <path stroke="none" fill="#292b28" d="M22 118H39V148H22ZM46 96H63V148H46ZM70 109H87V148H70Z"/>
+   <path stroke="none" fill="#96d72f" d="M94 87H111V148H94Z"/>
+  </g>
+  <g transform="translate(59 316) rotate(-18)">
+   <rect width="75" height="92" rx="5" fill="#252824" stroke="#fffef5"/>
+   <path stroke="#fffef5" d="M18 15H57"/>
+   <path stroke="#b7ff35" stroke-width="4" fill="none" d="M23 31H52M23 41H52M29 31C46 31 46 53 24 53L43 73"/>
+  </g>
+  <path stroke="#659b16" stroke-width="5" fill="none" d="M366 210C431 175 437 287 532 248M515 228 533 248 522 272M766 202 783 181M773 224 797 220M772 244 793 256"/>
+ </g>
+ <g color="#c7fa75">
+  <use href="#folder" transform="translate(562 92) rotate(-1)"/>
+  <use href="#folder" transform="translate(562 177) rotate(1)" color="#fffef5"/>
+  <use href="#folder" transform="translate(561 262) rotate(-1)"/>
+  <use href="#folder" transform="translate(562 347)" color="#fffef5"/>
+ </g>
+ <g font-family="Arial,sans-serif" font-size="22" fill="#20261e">
+  <text x="669" y="134">Invest</text><text x="669" y="219">Options</text>
+  <text x="669" y="304">Pulse</text><text x="669" y="389">Tools</text>
+ </g>
+ <g font-family="Bradley Hand,Segoe Print,cursive" font-size="29" font-style="italic" fill="#20261e" stroke="#fffef5" stroke-width="7" paint-order="stroke">
+  <text transform="translate(36 83) rotate(-10)">From market noise</text>
+  <text transform="translate(618 54) rotate(4)">to clarity</text>
+ </g>
+</svg>
