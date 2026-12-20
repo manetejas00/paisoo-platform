@@ -42,7 +42,14 @@ export function PlanPreview({ standalone = false }: { standalone?: boolean }) {
           {plans.map(plan => (
             <motion.article key={plan.id} whileHover={reduce ? undefined : { y: -5 }} transition={{duration:.2}}
               className={`rounded-3xl border p-6 shadow-soft xl:p-8 ${plan.id === "invest" ? "bg-lime text-ink border-lime" : plan.id === "options" ? "bg-ink text-white border-ink" : "bg-[var(--card)] border-[var(--foreground)]"}`}>
-              <h3 className="text-2xl font-bold">{plan.name}</h3>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-2xl font-bold">{plan.name}</h3>
+                {plan.id === "private" && (
+                  <span className="rounded-full bg-lime px-3 py-1 text-xs font-semibold text-ink">
+                    Most popular
+                  </span>
+                )}
+              </div>
               <p className="mt-6 font-display text-[clamp(2rem,4vw,3.5rem)] font-bold leading-none tracking-tight">₹{plan.price.toLocaleString("en-IN")}</p>
               <p className="mt-2">/ {plan.cycle === "monthly" ? "month" : "year"}</p>
               <div data-rule className={`my-6 h-1 w-24 rounded-full ${plan.id === "invest" ? "bg-ink" : "bg-lime"}`} />
