@@ -1,6 +1,7 @@
 import { PlanPreview } from "@/components/plan-preview";
 import Link from "next/link";
 import Image from "next/image";
+import { StoryArt } from "@/components/story-art";
 import { MarketTicker } from "@/components/ticker";
 import { Reveal, Stagger, StaggerItem } from "@/components/reveal";
 import { ButtonLink, SectionHeading, Tag, DisclaimerBanner } from "@/components/ui";
@@ -543,7 +544,10 @@ function Newsletter() {
               One thoughtful note on markets, money, and research — written for people who&apos;d rather understand than guess. No spam. Unsubscribe anytime.
             </p>
           </div>
-          <NewsletterForm />
+          <div className="grid gap-5">
+            <div className="mx-auto w-full max-w-xs"><StoryArt scene="newsletter" /></div>
+            <NewsletterForm />
+          </div>
         </div>
         <div className="mt-6">
           <DisclaimerBanner />

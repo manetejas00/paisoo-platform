@@ -1,3 +1,4 @@
+import { StoryIntro } from "@/components/story-art";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/data/site";
@@ -6,7 +7,7 @@ export const metadata: Metadata = { title: "Support", description: "Contact Pais
 export default function SupportPage() {
   return (
     <div className="bg-architect">
-      <section className="border-b border-[var(--border)] py-16 sm:py-20"><div className="container-shell"><p className="eyebrow">Support</p><h1 className="mt-5 max-w-3xl font-display text-4xl font-semibold leading-[1.05] tracking-[-0.04em] sm:text-5xl">Need a hand?</h1><p className="mt-6 max-w-2xl text-lg leading-8 text-[var(--muted)]">This is a demonstration platform. Support channels below are placeholders — do not send real money, documents, or personal financial information.</p></div></section>
+      <section className="border-b border-[var(--border)] py-16 sm:py-20"><StoryIntro scene="support"><p className="eyebrow">Support</p><h1 className="mt-5 max-w-3xl font-display text-4xl font-semibold leading-[1.05] tracking-[-0.04em] sm:text-5xl">Need a hand?</h1><p className="mt-6 max-w-2xl text-lg leading-8 text-[var(--muted)]">This is a demonstration platform. Support channels below are placeholders — do not send real money, documents, or personal financial information.</p></StoryIntro></section>
       <section className="section-pad"><div className="container-shell grid gap-6 md:grid-cols-3">
         {[
           { icon: <Mail size={19} />, title: "General support", body: "Questions about accounts, plans, tools, or access.", to: `mailto:${site.supportEmail}`, label: site.supportEmail },

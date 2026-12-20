@@ -1,3 +1,4 @@
+import { StoryIntro } from "@/components/story-art";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { academyModules } from "@/data/demo";
@@ -7,7 +8,7 @@ export const metadata: Metadata = { title: "Academy", description: "Learn market
 export default function AcademyPage() {
   return (
     <div className="bg-architect">
-      <section className="border-b border-[var(--border)] py-16 sm:py-20"><div className="container-shell"><p className="eyebrow">Paisoo Academy</p><h1 className="mt-5 max-w-3xl font-display text-4xl font-semibold leading-[1.05] tracking-[-0.04em] sm:text-5xl lg:text-6xl">Financial literacy, without the lecture.</h1><p className="mt-6 max-w-2xl text-lg leading-8 text-[var(--muted)]">Structured, practical lessons on markets and money. These module descriptions are demonstration content — no certified course is offered.</p></div></section>
+      <section className="border-b border-[var(--border)] py-16 sm:py-20"><StoryIntro scene="lessons"><p className="eyebrow">Paisoo Academy</p><h1 className="mt-5 max-w-3xl font-display text-4xl font-semibold leading-[1.05] tracking-[-0.04em] sm:text-5xl lg:text-6xl">Financial literacy, without the lecture.</h1><p className="mt-6 max-w-2xl text-lg leading-8 text-[var(--muted)]">Structured, practical lessons on markets and money. These module descriptions are demonstration content — no certified course is offered.</p></StoryIntro></section>
       <section className="section-pad"><div className="container-shell">
         <SectionHeading eyebrow="Learning paths" title="Start where you are." description="Five modules, ordered from foundations to defined-risk options." />
         <div className="mt-12 grid gap-px border border-[var(--border)] bg-[var(--border)] md:grid-cols-2 xl:grid-cols-3">

@@ -1,3 +1,4 @@
+import { StoryIntro } from "@/components/story-art";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { products } from "@/data/site";
@@ -31,7 +32,7 @@ export default function ProductsPage() {
   return (
     <div className="bg-architect">
       <section className="border-b border-[var(--border)] py-16 sm:py-24">
-        <div className="container-shell">
+        <StoryIntro scene="products">
           <p className="eyebrow">The Paisoo ecosystem</p>
           <h1 className="mt-5 max-w-4xl font-display text-4xl font-semibold leading-[1.05] tracking-[-0.04em] sm:text-5xl lg:text-6xl">
             Six products.
@@ -40,7 +41,7 @@ export default function ProductsPage() {
           <p className="mt-6 max-w-2xl text-lg leading-8 text-[var(--muted)]">
             Paisoo isn&apos;t one feature pretending to be a platform. It&apos;s a set of focused tools that work together — so you can research, learn, plan, and act with context.
           </p>
-        </div>
+        </StoryIntro>
       </section>
 
       <section className="section-pad">

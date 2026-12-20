@@ -1,3 +1,4 @@
+import { StoryIntro } from "@/components/story-art";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { marketHeadlines } from "@/lib/news";
@@ -12,11 +13,11 @@ export default async function NewsPage() {
   return (
     <div className="bg-architect">
       <section className="border-b border-[var(--border)] py-16 sm:py-20">
-        <div className="container-shell">
+        <StoryIntro scene="news">
           <p className="eyebrow">Paisoo Pulse</p>
           <h1 className="mt-5 max-w-3xl font-display text-4xl font-semibold leading-[1.05] tracking-[-0.04em] sm:text-5xl lg:text-6xl">Market news, minus the panic.</h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-[var(--muted)]">Indian market headlines from The Economic Times. Select a story to read the original reporting.</p>
-        </div>
+        </StoryIntro>
       </section>
       <section className="section-pad">
         <div className="container-shell grid gap-10 lg:grid-cols-[1fr_320px]">

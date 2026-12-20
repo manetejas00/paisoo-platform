@@ -1,3 +1,4 @@
+import { StoryIntro } from "@/components/story-art";
 import type { Metadata } from "next";
 import { ResearchBrowser } from "@/components/research-browser";
 import { SectionHeading, DisclaimerBanner } from "@/components/ui";
@@ -12,7 +13,7 @@ export default function ResearchPage() {
   return (
     <div>
       <section className="border-b border-[var(--border)] bg-architect py-16 sm:py-24">
-        <div className="container-shell">
+        <StoryIntro scene="research">
           <p className="eyebrow">Paisoo Research</p>
           <h1 className="mt-5 max-w-4xl font-display text-4xl font-semibold leading-[1.05] tracking-[-0.04em] sm:text-5xl lg:text-6xl">
             Research you can check.
@@ -24,7 +25,7 @@ export default function ResearchPage() {
           <div className="mt-8 max-w-2xl">
             <DisclaimerBanner />
           </div>
-        </div>
+        </StoryIntro>
       </section>
 
       <section className="section-pad">

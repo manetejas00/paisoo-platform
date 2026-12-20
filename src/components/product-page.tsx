@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { StoryArt } from "./story-art";
 import { ButtonLink, Tag, DisclaimerBanner } from "@/components/ui";
 import { ArrowRight, Check } from "lucide-react";
 
@@ -37,7 +38,10 @@ export function ProductPage({ p }: { p: ProductPageData }) {
               <ButtonLink href="/pricing" variant="secondary">See pricing</ButtonLink>
             </div>
           </div>
-          <div className="border border-[var(--border)] bg-[var(--card)] p-6 sm:p-8">
+          <div>
+            <StoryArt scene={p.slug} />
+            <details className="mt-4 rounded-xl border border-[var(--border)] bg-[var(--card)] p-5">
+            <summary className="focus-ring cursor-pointer font-semibold">View demo example</summary>
             <div className="flex items-center justify-between gap-4">
               <p className="font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">{p.previewTitle}</p>
               <Tag tone="muted">Demo preview</Tag>
@@ -56,6 +60,7 @@ export function ProductPage({ p }: { p: ProductPageData }) {
             <p className="mt-5 text-[11px] leading-5 text-[var(--muted)]">
               Sample interface for demonstration. Not live data or investment advice.
             </p>
+            </details>
           </div>
         </div>
       </section>

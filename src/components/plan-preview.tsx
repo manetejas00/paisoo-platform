@@ -6,7 +6,7 @@ import { gsap } from "gsap";
 import { plans, site } from "@/data/site";
 import { DisclaimerBanner } from "./ui";
 
-export function PlanPreview({ standalone = false }: { standalone?: boolean }) {
+export function PlanPreview({ standalone = false, artwork }: { standalone?: boolean; artwork?: React.ReactNode }) {
   const root = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const Heading = standalone ? "h1" : "h2";
@@ -29,12 +29,15 @@ export function PlanPreview({ standalone = false }: { standalone?: boolean }) {
   return (
     <section ref={root} id="pricing" className="pb-16 border-b border-[var(--border)]">
       <div className={standalone ? "grid-intro py-14" : "pt-16"}>
-        <div className="container-shell">
+        <div className={artwork ? "container-shell grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr]" : "container-shell"}>
+        <div>
         <p className="eyebrow">Research plan preview</p>
         <Heading className="mt-5 text-4xl font-bold leading-tight sm:text-6xl lg:text-7xl">
           Your money. <span className="marker inline-block italic">More direction.</span>
         </Heading>
         <p className="mt-5 text-lg">Find your research plan. These proposed plans are not yet available for purchase.</p>
+        </div>
+        {artwork}
         </div>
       </div>
       <div className="container-shell">

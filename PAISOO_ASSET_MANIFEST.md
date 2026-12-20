@@ -19,6 +19,8 @@ Photography entries are planned additions. Latest photo retry: invalid credentia
 
 Delivered: `public/assets/images/homepage/market-clarity.svg` — new original vector, 840×510, homepage hero only. Financial documents grouped into research folders. Used once.
 
+`src/components/story-art.tsx` renders 15 responsive inline SVG variations (640×350) using Lucide symbols. Each shares the paper-and-folder composition with a distinct pair of symbols, caption and labels. The six product slugs map to their respective product heroes. About, Products, Research, Support, Calculators, News and Pricing use their route names. `/academy` uses `lessons`, and the homepage newsletter uses `newsletter`. No external image requests.
+
 Additional reserved slots (new, ungenerated, WebP targets). Expand each product slug once for each row; never share a file between slots.
 
 | Path under public/assets/images | Placement | Dimensions | Subject |

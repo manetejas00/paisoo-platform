@@ -1,4 +1,5 @@
 import { PlanPreview } from "@/components/plan-preview";
+import { StoryArt } from "@/components/story-art";
 
 export const metadata = {
   title: "Research plans",
@@ -6,5 +7,5 @@ export const metadata = {
 };
 
 export default function PricingPage() {
-  return <PlanPreview standalone />;
+  return <PlanPreview standalone artwork={<StoryArt scene="pricing" />} />;
 }
