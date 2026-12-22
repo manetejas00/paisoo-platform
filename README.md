@@ -43,3 +43,9 @@ This build is a UI/product prototype, **not a production financial platform**:
 Before launch, provision and secure Supabase/PostgreSQL with row-level security, implement server-verified auth and admin roles, complete Razorpay webhook/order lifecycle and invoice handling, obtain market-data licenses, commission and review actual research, verify company/contact/regulatory details, and complete legal, security, accessibility, and operational reviews.
 
 The displayed contact details, social handles, company address, demo prices, and content must be replaced or verified before publication. Never publish placeholder contact information or unverified regulatory, performance, testimonial, or customer-statistic claims.
+
+## Documentation
+
+- Agent and skill documentation UI: [docs/agent-system/ui/index.html](docs/agent-system/ui/index.html)
+- Maintainer: https://github.com/manetejas00
+
